@@ -121,6 +121,48 @@ td .label { display: inline-flex; align-items: center; gap: 8px; }
 .leaflet-popup-content { font-family: inherit; font-size: 0.9rem; line-height: 1.6; }
 .leaflet-popup-content b { font-weight: 600; }
 
+/* 사이트 메뉴 (대시보드와 소개 페이지 공통) */
+.topnav {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 20px;
+}
+.topnav a {
+  padding: 6px 12px;
+  border-radius: 999px;
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+.topnav a:hover { background: #f0efec; color: var(--text-primary); }
+.topnav a[aria-current="page"] {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+/* 소개 페이지 */
+.item-title { font-size: 1rem; margin: 0 0 8px; }
+.item-title a, .contact a { color: var(--c0); }
+.facts { margin: 0; padding-left: 20px; }
+.facts li { margin-bottom: 6px; }
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.chips li {
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: #fff;
+}
+.contact { margin: 0; }
+
 @media (max-width: 600px) {
   #map { height: 460px; }
   h1 { font-size: 1.4rem; }
