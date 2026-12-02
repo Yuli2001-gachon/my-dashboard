@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>서울 따릉이 대여소 유형 지도</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="page">
+    <header>
+      <h1>서울 따릉이 대여소 유형 지도</h1>
+      <p class="sub">대여소 2,782곳을 일평균이용건수와 출근·퇴근·주말 이용 비중으로 묶은 4개 유형 (KMeans, 표준화 후 k=4)</p>
+    </header>
+
+    <section class="cards" id="cards" aria-label="군집별 대여소 수"></section>
+
+    <section class="panel">
+      <h2>군집별 지표 평균</h2>
+      <div class="table-wrap">
+        <table id="stats">
+          <thead>
+            <tr>
+              <th scope="col">유형</th>
+              <th scope="col" class="num">대여소 수</th>
+              <th scope="col" class="num">일평균이용건수</th>
+              <th scope="col" class="num">출근시간비중</th>
+              <th scope="col" class="num">퇴근시간비중</th>
+              <th scope="col" class="num">주말비중</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="note">비중은 전체이용건수 중 해당 시간대 이용의 비율입니다. 출근 = 평일 7·8·9시, 퇴근 = 평일 17·18·19시 대여.</p>
+    </section>
+
+    <section class="panel">
+      <h2>대여소 지도</h2>
+      <div class="filters" id="filters">
+        <div class="filter-group" id="cluster-filters" aria-label="군집 선택"></div>
+        <label class="top100">
+          <input type="checkbox" id="top100"> 전체이용건수 상위 100곳만 보기
+        </label>
+      </div>
+      <p class="visible" id="visible-summary" aria-live="polite"></p>
+      <div id="map" role="region" aria-label="대여소 군집 지도"></div>
+      <p class="note">점을 누르면 대여소 정보가 보입니다. 상위 100곳은 전체 대여소에서 먼저 고른 뒤 군집 선택을 적용합니다.</p>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
